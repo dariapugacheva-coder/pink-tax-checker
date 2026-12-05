@@ -71,8 +71,7 @@ export default function HomeScreen({ stats, history, onScan, onUpload, onDemo, o
         {/* 4. Actions */}
         <CandyButton size="xl" icon="camera" title="SCAN A PRODUCT" subtitle="Find the pink tax in seconds ✨" onPress={onScan} style={{ marginTop: 56 }} />
         <View style={styles.grid}>
-          <CandyButton variant="bubblegum" icon="sparkles" title="TRY DEMO" onPress={onDemo} style={styles.half} />
-          <CandyButton variant="cotton" icon="images" title="UPLOAD" onPress={onUpload} style={styles.half} />
+          <CandyButton variant="bubblegum" icon="images" title="UPLOAD A PHOTO OR SCREENSHOT" onPress={onUpload} style={styles.half} />
         </View>
 
         {/* 5. Recent victories */}

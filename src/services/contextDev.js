@@ -27,9 +27,9 @@ function buildTask(s) {
   const size = s.size_value ? ` ${s.size_value} ${s.size_unit || ''}` : '';
   const who = forWomen ? "men's or gender-neutral" : "cheaper men's, gender-neutral or store-brand";
   return (
-    `Product: "${s.brand} ${s.product_name}"${size} (${(s.category || 'personal care').replace('_', ' ')}). ` +
+    `Product: "${s.brand} ${s.product_name}"${size} (${(s.category && s.category !== 'other' ? s.category : 'consumer product').replace('_', ' ')}). ` +
     `1) Find its current US retail price (prefer target.com, then walmart.com, cvs.com, walgreens.com, amazon.com). ` +
-    `2) Find up to 3 ${who} ALTERNATIVES of the same product type and purpose that cost LESS per ounce/count. ` +
+    `2) Find 3 ${who} ALTERNATIVES of the same product type and purpose, ideally cheaper per ounce/count (always return 3 real products with prices, even if not cheaper). ` +
     `Each alternative MUST be a DIFFERENT product: never the same product in another size, pack, scent or listing. ` +
     `Prefer: the same brand's men's line, a men's/unisex product from another brand, or a store brand (up&up, Equate, CVS Health). ` +
     `For every product give brand, exact product name, listed price in USD (not the per-unit price), package size as a number, ` +
@@ -56,10 +56,16 @@ const parsePrice = (v) => {
   return isFinite(p) && p > 0 ? Math.round(p * 100) / 100 : null;
 };
 
-function toProduct(raw, note) {
+function toProduct(raw, note, fallbackSize) {
   if (!raw || !raw.name) return null;
   const price = parsePrice(raw.price_usd);
-  const sz = normalizeSize(raw.size, raw.unit);
+  // Size missing → assume the scanned product's size (labeled), so we can still compare.
+  let sz = normalizeSize(raw.size, raw.unit);
+  let sizeAssumed = false;
+  if (!sz && fallbackSize) {
+    sz = fallbackSize;
+    sizeAssumed = true;
+  }
   if (!price || !sz) return null;
   const retailer = raw.retailer || '';
   return {
@@ -71,7 +77,7 @@ function toProduct(raw, note) {
     retailer,
     url: raw.url || '',
     image: /^https?:\/\//.test(raw.image_url || '') ? raw.image_url : '',
-    priceNote: note || (retailer ? `web price · ${retailer}` : 'web price'),
+    priceNote: (note || (retailer ? `web price · ${retailer}` : 'web price')) + (sizeAssumed ? ' · size not listed' : ''),
     why: raw.why_equivalent || '',
   };
 }
@@ -159,13 +165,14 @@ export async function findWebComparison(scanned) {
   }
 
   const answer = data?.json_content || {};
-  const webScanned = toProduct(answer.scanned);
+  const photoSize = normalizeSize(scanned.size_value, scanned.size_unit);
+  const webScanned = toProduct(answer.scanned, null, photoSize);
   const mine = buildScannedProduct(scanned, webScanned);
   if (!mine) throw new WebPriceError("We couldn't find a reliable price for this product. Try a photo that shows the price tag.", 'no_data');
 
   const rawAlts = Array.isArray(answer.alternatives) ? answer.alternatives : answer.alternatives ? [answer.alternatives] : [];
   const alts = rawAlts
-    .map((a) => toProduct(a))
+    .map((a) => toProduct(a, null, { size: mine.size, unit: mine.unit }))
     .filter((a) => a && comparableUnits(mine, a) && !isSameProduct(mine, a) && !(webScanned && isSameProduct(webScanned, a)));
   if (!alts.length) throw new WebPriceError("We couldn't find a different, comparable product with a real price.", 'no_data');
 

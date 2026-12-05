@@ -77,7 +77,13 @@ function AppInner() {
       if (local.matchType !== 'exact' && contextDevAvailable()) {
         setStage('web');
         try {
-          const web = await findWebComparison(scanned);
+          let web;
+          try {
+            web = await findWebComparison(scanned);
+          } catch (first) {
+            if (first?.kind === 'no_key') throw first;
+            web = await findWebComparison(scanned); // one retry: web answers vary
+          }
           final = { ...web, scanned, photoUri: photo.uri };
         } catch (e) {
           if (local.matchType === 'none') final.webError = e?.message;

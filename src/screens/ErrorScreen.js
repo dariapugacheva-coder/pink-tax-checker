@@ -16,7 +16,6 @@ export default function ErrorScreen({ message, onRetry, onDemo, onHome }) {
           <Text style={styles.msg}>{message}</Text>
         </View>
         <CandyButton icon="refresh" title="Try again" onPress={onRetry} style={styles.btn} />
-        <CandyButton variant="secondary" icon="sparkles" title="Show demo product" onPress={onDemo} style={styles.btn} />
         <CandyButton variant="cotton" icon="home" title="Back home" onPress={onHome} style={styles.btn} />
       </View>
     </Background>

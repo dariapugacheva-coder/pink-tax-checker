@@ -6,7 +6,7 @@ const TIMEOUT_MS = 30000;
 
 const CATEGORIES = ['razor', 'shampoo', 'conditioner', 'deodorant', 'body_wash', 'lotion', 'shaving_cream', 'other'];
 
-const PROMPT = `Identify the personal-care product in this photo (it may be the product itself or a shelf price tag).
+const PROMPT = `Identify the consumer product in this image. It may be a photo of the product, a shelf price tag, or a screenshot of an online store listing. Read the brand, product name, size and the listed price from any visible text.
 Return ONLY a JSON object with exactly these keys:
 {
   "brand": string,
