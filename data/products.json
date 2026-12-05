@@ -1,0 +1,87 @@
+{
+  "_note": "Prices collected from target.com product pages on Dec 4, 2026. Re-check before the demo. quality: exact = same brand/format/size; similar = same purpose but different brand, formula or size.",
+  "price_source": "Target · Dec 4, 2026",
+  "pairs": [
+    {
+      "id": "razor_kit_venus_harrys",
+      "category": "razor",
+      "quality": "similar",
+      "pink": { "brand": "Venus", "name": "Women's Razor Kit", "price": 14.99, "size": 1, "unit": "count", "emoji": "🪒" },
+      "alt": { "brand": "Harry's", "name": "Men's Razor Kit", "price": 10.99, "size": 1, "unit": "count", "emoji": "🪒" },
+      "why_equivalent": "Both are starter kits with a multi-blade cartridge razor handle. Different brands and blade systems, so this is a similar alternative, not an identical product."
+    },
+    {
+      "id": "razor_refills_flamingo_harrys",
+      "category": "razor",
+      "quality": "similar",
+      "pink": { "brand": "Flamingo", "name": "Women's Razor Refills 4ct", "price": 11.99, "size": 4, "unit": "count", "emoji": "🦩" },
+      "alt": { "brand": "Harry's", "name": "Men's Razor Refills 4ct", "price": 9.99, "size": 4, "unit": "count", "emoji": "🪒" },
+      "why_equivalent": "Both are 4-pack multi-blade refill cartridges. Flamingo is the women's line of the company behind Harry's, but the cartridges are not interchangeable."
+    },
+    {
+      "id": "shave_eos_edge",
+      "category": "shaving_cream",
+      "quality": "similar",
+      "pink": { "brand": "eos", "name": "Shea Better Shave Cream 7 fl oz", "price": 4.99, "size": 7, "unit": "oz", "emoji": "🫧" },
+      "alt": { "brand": "Edge", "name": "Sensitive Skin Shave Gel 14 oz", "price": 6.99, "size": 14, "unit": "oz", "emoji": "🫧" },
+      "why_equivalent": "Both are sensitive-skin shaving products. Cream vs gel and different sizes, so we compare price per ounce."
+    },
+    {
+      "id": "body_wash_dove_vanilla",
+      "category": "body_wash",
+      "quality": "similar",
+      "pink": { "brand": "Dove", "name": "Beauty Vanilla Frosting Body Wash 20 fl oz", "price": 8.99, "size": 20, "unit": "oz", "emoji": "🛁" },
+      "alt": { "brand": "Dove Men+Care", "name": "Body & Face Wash 18 fl oz", "price": 7.99, "size": 18, "unit": "oz", "emoji": "🛁" },
+      "why_equivalent": "Same brand, both daily body washes. Different scents and sizes, so we compare price per ounce."
+    },
+    {
+      "id": "body_wash_dove_antibacterial",
+      "category": "body_wash",
+      "quality": "similar",
+      "pink": { "brand": "Dove", "name": "Beauty Antibacterial Body Wash 30.6 fl oz", "price": 12.99, "size": 30.6, "unit": "oz", "emoji": "🛁" },
+      "alt": { "brand": "Dove Men+Care", "name": "Restore Body Wash 26 fl oz", "price": 10.99, "size": 26, "unit": "oz", "emoji": "🛁" },
+      "why_equivalent": "Same brand, both large-size body washes. Different formulas, so we compare price per ounce."
+    },
+    {
+      "id": "deo_degree",
+      "category": "deodorant",
+      "quality": "exact",
+      "pink": { "brand": "Degree", "name": "Advanced MotionSense Sexy Intrigue 2.6 oz", "price": 4.99, "size": 2.6, "unit": "oz", "emoji": "🧴" },
+      "alt": { "brand": "Degree Men", "name": "Max Protection Fresh 2.6 oz", "price": 4.99, "size": 2.6, "unit": "oz", "emoji": "🧴" },
+      "why_equivalent": "Same brand, same antiperspirant stick format, same size."
+    },
+    {
+      "id": "deo_dove_stick",
+      "category": "deodorant",
+      "quality": "exact",
+      "pink": { "brand": "Dove", "name": "Beauty Sheer Fresh Stick 2.6 oz", "price": 7.99, "size": 2.6, "unit": "oz", "emoji": "🧴" },
+      "alt": { "brand": "Dove Men+Care", "name": "Clean Comfort Stick 2.6 oz", "price": 7.99, "size": 2.6, "unit": "oz", "emoji": "🧴" },
+      "why_equivalent": "Same brand, same stick format, same size."
+    },
+    {
+      "id": "deo_dove_spray",
+      "category": "deodorant",
+      "quality": "exact",
+      "pink": { "brand": "Dove", "name": "Beauty Sheer Fresh Dry Spray 3.8 oz", "price": 8.99, "size": 3.8, "unit": "oz", "emoji": "🧴" },
+      "alt": { "brand": "Dove Men+Care", "name": "Extra Fresh Dry Spray 3.8 oz", "price": 8.99, "size": 3.8, "unit": "oz", "emoji": "🧴" },
+      "why_equivalent": "Same brand, same dry-spray format, same size."
+    },
+    {
+      "id": "razor_upup_3blade",
+      "category": "razor",
+      "quality": "exact",
+      "pink": { "brand": "up&up", "name": "Women's 3-Blade Disposable Razors 3ct", "price": 3.99, "size": 3, "unit": "count", "emoji": "🪒" },
+      "alt": { "brand": "up&up", "name": "Men's 3-Blade Disposable Razors 3ct", "price": 3.99, "size": 3, "unit": "count", "emoji": "🪒" },
+      "why_equivalent": "Same store brand, both 3-blade disposables, same pack size."
+    },
+    {
+      "id": "razor_dealworthy_twin",
+      "category": "razor",
+      "quality": "exact",
+      "pink": { "brand": "Dealworthy", "name": "Women's Twin Blade Razors 12ct", "price": 2.29, "size": 12, "unit": "count", "emoji": "🪒" },
+      "alt": { "brand": "Dealworthy", "name": "Men's Twin Blade Razors 12ct", "price": 2.29, "size": 12, "unit": "count", "emoji": "🪒" },
+      "why_equivalent": "Same store brand, both twin-blade disposables, same pack size."
+    }
+  ],
+  "demo_pair_id": "razor_kit_venus_harrys"
+}

@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Pink Tax Checker",
+    "slug": "pink-tax-checker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Pink Tax Checker uses the camera to scan products and find cheaper equivalents.",
+        "NSPhotoLibraryUsageDescription": "Pink Tax Checker lets you upload a product photo to check for pink tax."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD6E9",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "backgroundColor": "#FFF0F6",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFD6E9"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Pink Tax Checker uses the camera to scan products and find cheaper equivalents.",
+          "photosPermission": "Pink Tax Checker lets you upload a product photo to check for pink tax."
+        }
+      ],
+      "expo-font",
+      "expo-audio"
+    ]
+  }
+}
